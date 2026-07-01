@@ -39,6 +39,13 @@ export interface DevLoggerLog {
 export type Unsubscribe = () => void;
 export type StoreListener = () => void;
 
+/**
+ * Copies text to the system clipboard. May be sync or async.
+ * Used as an override so the dev tool can work without any native module
+ * (e.g. in Expo Go). See `DevLoggerConfig.clipboard`.
+ */
+export type ClipboardSetter = (text: string) => void | Promise<void>;
+
 export interface StorageAdapter {
   /**
    * Load previously persisted logs (oldest -> newest).
@@ -97,6 +104,16 @@ export interface DevLoggerConfig {
    */
   persistence?: StorageAdapter;
   persistenceDebounceMs: number;
+
+  /**
+   * Optional clipboard override for the "copy" buttons in the UI.
+   *
+   * When omitted, DevLogger auto-detects `expo-clipboard` or
+   * `@react-native-clipboard/clipboard` if installed. Provide this to plug in
+   * a custom clipboard (or one the auto-detection can't find). If nothing is
+   * available, copy buttons are a no-op.
+   */
+  clipboard?: ClipboardSetter;
 }
 
 export type PartialDevLoggerConfig = Partial<DevLoggerConfig>;

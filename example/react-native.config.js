@@ -7,15 +7,12 @@ module.exports = {
       automaticPodsInstallation: true,
     },
   },
+  // `@zearaez/devtool` is a JS-only package (no native code), so it needs no
+  // autolinking. We keep the root reference so the CLI resolves the local
+  // workspace copy during development.
   dependencies: {
     [pkg.name]: {
       root: path.join(__dirname, '..'),
-      platforms: {
-        // Codegen script incorrectly fails without this
-        // So we explicitly specify the platforms with empty object
-        ios: {},
-        android: {},
-      },
     },
   },
 };
