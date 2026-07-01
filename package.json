@@ -13,18 +13,7 @@
   },
   "files": [
     "lib",
-    "android",
-    "ios",
-    "cpp",
-    "*.podspec",
-    "react-native.config.js",
     "!lib/**/*.map",
-    "!ios/build",
-    "!android/build",
-    "!android/gradle",
-    "!android/gradlew",
-    "!android/gradlew.bat",
-    "!android/local.properties",
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
@@ -32,7 +21,8 @@
   ],
   "scripts": {
     "example": "yarn workspace @zearaez/devtool-example",
-    "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
+    "example-expo": "yarn workspace @zearaez/devtool-example-expo",
+    "clean": "del-cli example/android/build example/android/app/build example/ios/build lib",
     "prepare": "bob build",
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
@@ -41,8 +31,12 @@
   },
   "keywords": [
     "react-native",
+    "expo",
     "ios",
-    "android"
+    "android",
+    "network-logger",
+    "devtools",
+    "debugging"
   ],
   "repository": {
     "type": "git",
@@ -83,11 +77,22 @@
     "typescript": "^5.9.2"
   },
   "peerDependencies": {
+    "@react-native-clipboard/clipboard": "*",
+    "expo-clipboard": "*",
     "react": "*",
     "react-native": "*"
   },
+  "peerDependenciesMeta": {
+    "@react-native-clipboard/clipboard": {
+      "optional": true
+    },
+    "expo-clipboard": {
+      "optional": true
+    }
+  },
   "workspaces": [
-    "example"
+    "example",
+    "example-expo"
   ],
   "packageManager": "yarn@4.11.0",
   "react-native-builder-bob": {
@@ -107,14 +112,6 @@
         }
       ]
     ]
-  },
-  "codegenConfig": {
-    "name": "DevtoolSpec",
-    "type": "modules",
-    "jsSrcsDir": "src",
-    "android": {
-      "javaPackageName": "com.zearaez.devtool"
-    }
   },
   "prettier": {
     "quoteProps": "consistent",
@@ -155,8 +152,8 @@
     }
   },
   "create-react-native-library": {
-    "type": "turbo-module",
-    "languages": "kotlin-objc",
+    "type": "library",
+    "languages": "js",
     "tools": [
       "eslint",
       "jest",
