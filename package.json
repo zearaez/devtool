@@ -1,6 +1,6 @@
 {
   "name": "@zearaez/devtool",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "A react native plugin for network logs",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
